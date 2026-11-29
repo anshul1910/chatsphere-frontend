@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Avatar } from "../../components/common/Avatar";
 import { Button } from "../../components/common/Button";
-import { ChevronLeftIcon } from "../../components/common/icons";
 import { Logo } from "../../components/common/Logo";
 import { ThemeToggle } from "../../components/common/ThemeToggle";
 import { RoomList } from "../../components/rooms/RoomList";
@@ -13,6 +12,7 @@ import type { PublicUser } from "../../types/user";
 import { getErrorMessage } from "../../utils/getErrorMessage";
 import { NewGroupModal } from "../../components/rooms/NewGroupModal";
 import { MessagePane } from "../../components/chat/MessagePane";
+import { ChatHeader } from "../../components/chat/ChatHeader";
 
 export function HomePage() {
   const { user, logout } = useAuth();
@@ -91,30 +91,10 @@ export function HomePage() {
           >
             {selectedRoom ? (
               <>
-                <header className="flex items-center gap-3 border-b border-line p-4">
-                  <button
-                    type="button"
-                    onClick={() => selectRoom(null)}
-                    aria-label="Back to chats"
-                    className="grid size-10 cursor-pointer place-items-center rounded-xl border border-line bg-glass text-fg transition duration-150 hover:brightness-110 active:scale-97 md:hidden"
-                  >
-                    <ChevronLeftIcon />
-                  </button>
-                  <Avatar
-                    username={selectedRoom.name}
-                    src={selectedRoom.avatar}
-                  />
-                  <div className="min-w-0">
-                    <h2 className="truncate font-display text-lg font-bold text-fg">
-                      {selectedRoom.name}
-                    </h2>
-                    <p className="text-sm text-fg-3">
-                      {selectedRoom.isGroup
-                        ? `${selectedRoom.members.length} members`
-                        : "Direct message"}
-                    </p>
-                  </div>
-                </header>
+                <ChatHeader
+                  room={selectedRoom}
+                  onBack={() => selectRoom(null)}
+                />
                 <MessagePane key={selectedRoom.id} room={selectedRoom} />
               </>
             ) : (

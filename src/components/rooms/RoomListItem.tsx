@@ -1,6 +1,8 @@
 import { useAuth } from "../../hooks/useAuth";
 import type { Room } from "../../types/room";
 import { Avatar } from "../common/Avatar";
+import { usePresence } from "../../hooks/usePresence";
+import { getDmPartner } from "../../utils/room";
 
 interface RoomListItemProps {
   room: Room;
@@ -10,6 +12,8 @@ interface RoomListItemProps {
 
 export function RoomListItem({ room, selected, onSelect }: RoomListItemProps) {
   const { user } = useAuth();
+  const { isOnline } = usePresence();
+  const partner = getDmPartner(room, user?.id);
   const last = room.lastMessage;
   const preview = last
     ? `${last.senderId === user?.id ? "You: " : ""}${last.content}`
@@ -26,14 +30,16 @@ export function RoomListItem({ room, selected, onSelect }: RoomListItemProps) {
           : "border-transparent hover:bg-glass"
       }`}
     >
-      <Avatar username={room.name} src={room.avatar} />
+      <Avatar
+        username={room.name}
+        src={room.avatar}
+        online={partner ? isOnline(partner.id) : undefined}
+      />
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold text-fg">
           {room.name}
         </span>
-        <span className="block truncate text-sm text-fg-3">
-          {preview}
-        </span>
+        <span className="block truncate text-sm text-fg-3">{preview}</span>
       </span>
     </button>
   );

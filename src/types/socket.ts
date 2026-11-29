@@ -11,6 +11,8 @@ export interface ServerToClientEvents {
   "room:new": (room: Room) => void;
   "typing:start": (payload: TypingPayload) => void;
   "typing:stop": (payload: TypingPayload) => void;
+  "presence:snapshot": (payload: { onlineUserIds: string[] }) => void;
+  "presence:update": (payload: { userId: string; online: boolean }) => void;
 }
 
 export interface ClientToServerEvents {

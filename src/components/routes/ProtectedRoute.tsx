@@ -3,6 +3,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { FullScreenLoader } from "../common/FullScreenLoader";
 import { RoomsProvider } from "../../context/rooms";
 import { SocketProvider } from "../../context/socket";
+import { PresenceProvider } from "../../context/presence";
 
 export function ProtectedRoute() {
   const { user, isLoading } = useAuth();
@@ -16,9 +17,11 @@ export function ProtectedRoute() {
 
   return (
     <SocketProvider>
-      <RoomsProvider>
-        <Outlet />
-      </RoomsProvider>
+      <PresenceProvider>
+        <RoomsProvider>
+          <Outlet />
+        </RoomsProvider>
+      </PresenceProvider>
     </SocketProvider>
   );
 }
