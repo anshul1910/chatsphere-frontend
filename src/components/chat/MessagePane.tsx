@@ -1,8 +1,10 @@
 import { useMessages } from "../../hooks/useMessages";
 import { useRooms } from "../../hooks/useRooms";
+import { useTyping } from "../../hooks/useTyping";
 import type { Room } from "../../types/room";
 import { MessageComposer } from "./MessageComposer";
 import { MessageList } from "./MessageList";
+import { TypingIndicator } from "./TypingIndicator";
 
 export function MessagePane({ room }: { room: Room }) {
   const { noteMessage } = useRooms();
@@ -16,6 +18,11 @@ export function MessagePane({ room }: { room: Room }) {
     send,
     retry,
   } = useMessages(room.id, noteMessage);
+  const { typingUserIds, notifyTyping, stopTyping } = useTyping(room.id);
+
+  const typingNames = room.members
+    .filter((member) => typingUserIds.includes(member.id))
+    .map((member) => member.username);
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -29,7 +36,13 @@ export function MessagePane({ room }: { room: Room }) {
         onLoadMore={() => void loadMore()}
         onRetry={(id) => void retry(id)}
       />
-      <MessageComposer onSend={send} disabled={isLoading} />
+      <TypingIndicator names={typingNames} />
+      <MessageComposer
+        onSend={send}
+        onTyping={notifyTyping}
+        onStopTyping={stopTyping}
+        disabled={isLoading}
+      />
     </div>
   );
 }

@@ -3,11 +3,15 @@ import { SendIcon } from "../common/icons";
 
 interface MessageComposerProps {
   onSend: (content: string) => Promise<void>;
+  onTyping?: () => void;
+  onStopTyping?: () => void;
   disabled?: boolean;
 }
 
 export function MessageComposer({
   onSend,
+  onTyping,
+  onStopTyping,
   disabled = false,
 }: MessageComposerProps) {
   const [text, setText] = useState("");
@@ -17,6 +21,7 @@ export function MessageComposer({
     const content = text.trim();
     if (!content || disabled) return;
     setText("");
+    onStopTyping?.();
     void onSend(content);
   }
 
@@ -48,7 +53,13 @@ export function MessageComposer({
         disabled={disabled}
         aria-label="Message"
         placeholder="Write a message…"
-        onChange={(event) => setText(event.target.value)}
+        onChange={(event) => {
+          const value = event.target.value;
+          setText(value);
+          if (value.trim()) onTyping?.();
+          else onStopTyping?.();
+        }}
+        onBlur={onStopTyping}
         onKeyDown={handleKeyDown}
         className="field-sizing-content max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-line bg-field px-4 py-3 text-fg transition duration-150 placeholder:text-fg-3 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
       />
