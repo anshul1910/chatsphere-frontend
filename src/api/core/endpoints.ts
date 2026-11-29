@@ -11,4 +11,10 @@ export const API_ENDPOINTS = {
     AVATAR: "users/me/avatar",
     BY_ID: (id: string) => `/users/${encodeURIComponent(id)}`,
   },
+  ROOMS: {
+    LIST: "/rooms",
+    DM: "/rooms/dm",
+    GROUP: "/rooms/group",
+    BY_ID: (id: string) => `/rooms/${encodeURIComponent(id)}`,
+  },
 } as const;

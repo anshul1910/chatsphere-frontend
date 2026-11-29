@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { FullScreenLoader } from "../common/FullScreenLoader";
+import { RoomsProvider } from "../../context/rooms";
 
 export function ProtectedRoute() {
   const { user, isLoading } = useAuth();
@@ -12,5 +13,9 @@ export function ProtectedRoute() {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
-  return <Outlet />;
+  return (
+    <RoomsProvider>
+      <Outlet />
+    </RoomsProvider>
+  );
 }
