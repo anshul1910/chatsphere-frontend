@@ -20,4 +20,10 @@ export const messageService = {
       { content },
     );
   },
+
+  markRead(roomId: string): Promise<{ success: true }> {
+    return apiService.post<{ success: true }>(
+      API_ENDPOINTS.MESSAGES.READ(roomId),
+    );
+  },
 };

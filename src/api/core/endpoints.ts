@@ -20,5 +20,7 @@ export const API_ENDPOINTS = {
   MESSAGES: {
     BY_ROOM: (roomId: string) =>
       `/rooms/${encodeURIComponent(roomId)}/messages`,
+    READ: (roomId: string) =>
+      `/rooms/${encodeURIComponent(roomId)}/messages/read`,
   },
 } as const;

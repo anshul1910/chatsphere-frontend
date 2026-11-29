@@ -2,10 +2,11 @@ import { useLayoutEffect, useRef } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import type { ChatMessage } from "../../types/message";
 import { Button } from "../common/Button";
-import { MessageBubble } from "./MessageBubble";
+import { MessageBubble, type ReadState } from "./MessageBubble";
 
 interface MessageListProps {
   messages: ChatMessage[];
+  memberIds: string[];
   isLoading: boolean;
   isLoadingMore: boolean;
   hasMore: boolean;
@@ -17,8 +18,21 @@ interface MessageListProps {
 
 const keyOf = (message: ChatMessage) => message.clientKey ?? message.id;
 
+function readStateOf(
+  message: ChatMessage,
+  otherMemberIds: string[],
+): ReadState {
+  const readers = otherMemberIds.filter((id) =>
+    message.readBy.some((receipt) => receipt.userId === id),
+  ).length;
+
+  if (readers === 0) return "sent";
+  return readers === otherMemberIds.length ? "read" : "partial";
+}
+
 export function MessageList({
   messages,
+  memberIds,
   isLoading,
   isLoadingMore,
   hasMore,
@@ -28,6 +42,7 @@ export function MessageList({
   onRetry,
 }: MessageListProps) {
   const { user } = useAuth();
+  const otherMemberIds = memberIds.filter((id) => id !== user?.id);
   const containerRef = useRef<HTMLDivElement>(null);
   const prevFirstKey = useRef<string | null>(null);
   const prevLastKey = useRef<string | null>(null);
@@ -115,6 +130,11 @@ export function MessageList({
             message={message}
             isOwn={isOwn}
             showSender={showSender}
+            readState={
+              isOwn && !message.status
+                ? readStateOf(message, otherMemberIds)
+                : undefined
+            }
             onRetry={onRetry}
           />
         );

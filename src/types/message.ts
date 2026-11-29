@@ -5,6 +5,7 @@ export interface Message {
   roomId: string;
   sender: PublicUser;
   content: string;
+  readBy: ReadReceipt[];
   createdAt: string;
 }
 
@@ -24,4 +25,9 @@ export type MessageStatus = "sending" | "failed";
 export interface ChatMessage extends Message {
   status?: MessageStatus;
   clientKey?: string;
+}
+
+export interface ReadReceipt {
+  userId: string;
+  readAt: string;
 }

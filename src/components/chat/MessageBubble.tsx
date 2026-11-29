@@ -1,10 +1,36 @@
 import type { ChatMessage } from "../../types/message";
+import { CheckCheckIcon, CheckIcon } from "../common/icons";
+
+export type ReadState = "sent" | "partial" | "read";
 
 interface MessageBubbleProps {
   message: ChatMessage;
   isOwn: boolean;
   showSender: boolean;
+  readState?: ReadState;
   onRetry: (id: string) => void;
+}
+
+function ReadStatus({ state }: { state: ReadState }) {
+  const label =
+    state === "read" ? "Read" : state === "partial" ? "Read by some" : "Sent";
+
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      title={label}
+      className={`transition-colors duration-300 ${
+        state === "read" ? "text-accent" : ""
+      }`}
+    >
+      {state === "sent" ? (
+        <CheckIcon width={14} height={14} />
+      ) : (
+        <CheckCheckIcon width={14} height={14} />
+      )}
+    </span>
+  );
 }
 
 function formatTime(iso: string): string {
@@ -18,6 +44,7 @@ export function MessageBubble({
   message,
   isOwn,
   showSender,
+  readState,
   onRetry,
 }: MessageBubbleProps) {
   const isSending = message.status === "sending";
@@ -58,9 +85,12 @@ export function MessageBubble({
         ) : isSending ? (
           <span>Sending…</span>
         ) : (
-          <time dateTime={message.createdAt}>
-            {formatTime(message.createdAt)}
-          </time>
+          <>
+            <time dateTime={message.createdAt}>
+              {formatTime(message.createdAt)}
+            </time>
+            {readState && <ReadStatus state={readState} />}
+          </>
         )}
       </div>
     </div>

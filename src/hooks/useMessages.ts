@@ -4,6 +4,7 @@ import type { ChatMessage, Message } from "../types/message";
 import { getErrorMessage } from "../utils/getErrorMessage";
 import { useAuth } from "./useAuth";
 import { useSocket } from "./useSocket";
+import type { ReadPayload } from "../types/socket";
 
 const PAGE_SIZE = 30;
 
@@ -52,6 +53,33 @@ export function useMessages(
     socket.on("message:new", handleNew);
     return () => {
       socket.off("message:new", handleNew);
+    };
+  }, [socket, roomId]);
+
+  useEffect(() => {
+    const handleRead = (payload: ReadPayload) => {
+      if (payload.roomId !== roomId) return;
+
+      setMessages((prev) =>
+        prev.map((m) => {
+          if (m.sender.id === payload.userId) return m;
+          if (m.id > payload.upToMessageId) return m;
+          if (m.readBy.some((r) => r.userId === payload.userId)) return m;
+
+          return {
+            ...m,
+            readBy: [
+              ...m.readBy,
+              { userId: payload.userId, readAt: payload.readAt },
+            ],
+          };
+        }),
+      );
+    };
+
+    socket.on("messages:read", handleRead);
+    return () => {
+      socket.off("messages:read", handleRead);
     };
   }, [socket, roomId]);
 
@@ -105,6 +133,7 @@ export function useMessages(
         roomId,
         sender: { id: user.id, username: user.username, avatar: user.avatar },
         content,
+        readBy: [],
         createdAt: new Date().toISOString(),
         status: "sending",
       };

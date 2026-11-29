@@ -5,6 +5,7 @@ import type { Room } from "../../types/room";
 import { MessageComposer } from "./MessageComposer";
 import { MessageList } from "./MessageList";
 import { TypingIndicator } from "./TypingIndicator";
+import { useMarkRead } from "../../hooks/useMarkRead";
 
 export function MessagePane({ room }: { room: Room }) {
   const { noteMessage } = useRooms();
@@ -18,6 +19,7 @@ export function MessagePane({ room }: { room: Room }) {
     send,
     retry,
   } = useMessages(room.id, noteMessage);
+  useMarkRead(room.id, messages, !isLoading);
   const { typingUserIds, notifyTyping, stopTyping } = useTyping(room.id);
 
   const typingNames = room.members
@@ -28,6 +30,7 @@ export function MessagePane({ room }: { room: Room }) {
     <div className="flex min-h-0 flex-1 flex-col">
       <MessageList
         messages={messages}
+        memberIds={room.members.map((member) => member.id)}
         isLoading={isLoading}
         isLoadingMore={isLoadingMore}
         hasMore={hasMore}
