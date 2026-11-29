@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Avatar } from "../../components/common/Avatar";
 import { Button } from "../../components/common/Button";
 import { Logo } from "../../components/common/Logo";
@@ -16,11 +16,22 @@ import { ChatHeader } from "../../components/chat/ChatHeader";
 
 export function HomePage() {
   const { user, logout } = useAuth();
-  const { selectedRoom, selectRoom, openDm } = useRooms();
+  const { rooms, selectedRoom, selectRoom, openDm } = useRooms();
   const [searchOpen, setSearchOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [groupOpen, setGroupOpen] = useState(false);
+
+  // Unread total in the browser tab title (the open room doesn't count)
+  const totalUnread = rooms.reduce(
+    (sum, room) => sum + (room.id === selectedRoom?.id ? 0 : room.unreadCount),
+    0,
+  );
+
+  useEffect(() => {
+    document.title =
+      totalUnread > 0 ? `(${totalUnread}) ChatSphere` : "ChatSphere";
+  }, [totalUnread]);
 
   async function handleSelectUser(selected: PublicUser) {
     setSearchOpen(false);

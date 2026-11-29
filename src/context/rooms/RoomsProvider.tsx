@@ -11,9 +11,14 @@ import type { CreateGroupPayload, Room } from "../../types/room";
 import { RoomsContext, type RoomsContextValue } from "./RoomsContext";
 import type { Message } from "../../types/message";
 import { useSocket } from "../../hooks/useSocket";
+import { useAuth } from "../../hooks/useAuth";
+import type { ReadPayload } from "../../types/socket";
 
 export function RoomsProvider({ children }: { children: ReactNode }) {
   const socket = useSocket();
+
+  const { user } = useAuth();
+  const myId = user?.id;
 
   const [rooms, setRooms] = useState<Room[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -61,24 +66,30 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
     setSelectedId(id);
   }, []);
 
-  const noteMessage = useCallback((message: Message) => {
-    setRooms((prev) => {
-      const room = prev.find((r) => r.id === message.roomId);
-      if (!room) return prev;
+  const noteMessage = useCallback(
+    (message: Message) => {
+      setRooms((prev) => {
+        const room = prev.find((r) => r.id === message.roomId);
+        if (!room) return prev;
 
-      const updated: Room = {
-        ...room,
-        lastMessage: {
-          id: message.id,
-          content: message.content,
-          senderId: message.sender.id,
-          createdAt: message.createdAt,
-        },
-        updatedAt: message.createdAt,
-      };
-      return [updated, ...prev.filter((r) => r.id !== room.id)];
-    });
-  }, []);
+        const isIncoming = message.sender.id !== myId;
+
+        const updated: Room = {
+          ...room,
+          unreadCount: isIncoming ? room.unreadCount + 1 : room.unreadCount,
+          lastMessage: {
+            id: message.id,
+            content: message.content,
+            senderId: message.sender.id,
+            createdAt: message.createdAt,
+          },
+          updatedAt: message.createdAt,
+        };
+        return [updated, ...prev.filter((r) => r.id !== room.id)];
+      });
+    },
+    [myId],
+  );
 
   useEffect(() => {
     const handleRoomNew = (room: Room) => {
@@ -87,14 +98,27 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
       );
     };
 
+    const handleRead = (payload: ReadPayload) => {
+      if (payload.userId !== myId) return; // other people reading doesn't change my count
+      setRooms((prev) =>
+        prev.map((r) =>
+          r.id === payload.roomId && r.unreadCount > 0
+            ? { ...r, unreadCount: 0 }
+            : r,
+        ),
+      );
+    };
+
     socket.on("room:new", handleRoomNew);
     socket.on("message:new", noteMessage);
+    socket.on("messages:read", handleRead);
 
     return () => {
       socket.off("room:new", handleRoomNew);
       socket.off("message:new", noteMessage);
+      socket.off("messages:read", handleRead);
     };
-  }, [socket, noteMessage]);
+  }, [socket, noteMessage, myId]);
 
   const selectedRoom = useMemo(
     () => rooms.find((room) => room.id === selectedId) ?? null,

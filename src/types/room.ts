@@ -7,6 +7,7 @@ export interface Room {
   avatar: string;
   members: PublicUser[];
   lastMessage: RoomLastMessage | null;
+  unreadCount: number;
   createdBy: string;
   createdAt: string;
   updatedAt: string;
