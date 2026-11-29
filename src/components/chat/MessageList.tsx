@@ -47,10 +47,18 @@ export function MessageList({
     ) {
       el.scrollTop += el.scrollHeight - prevScrollHeight.current;
     } else if (last !== prevLastKey.current) {
-      el.scrollTo({
-        top: el.scrollHeight,
-        behavior: prevLastKey.current === null ? "instant" : "smooth",
-      });
+      const lastMessage = messages.at(-1);
+      const isMine = lastMessage?.sender.id === user?.id;
+      const distanceFromBottom =
+        prevScrollHeight.current - el.scrollTop - el.clientHeight;
+      const isFirstLoad = prevLastKey.current === null;
+
+      if (isFirstLoad || isMine || distanceFromBottom < 150) {
+        el.scrollTo({
+          top: el.scrollHeight,
+          behavior: isFirstLoad ? "instant" : "smooth",
+        });
+      }
     }
 
     prevFirstKey.current = first;

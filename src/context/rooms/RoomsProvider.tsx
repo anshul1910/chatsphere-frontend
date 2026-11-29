@@ -10,8 +10,11 @@ import { getErrorMessage } from "../../utils/getErrorMessage";
 import type { CreateGroupPayload, Room } from "../../types/room";
 import { RoomsContext, type RoomsContextValue } from "./RoomsContext";
 import type { Message } from "../../types/message";
+import { useSocket } from "../../hooks/useSocket";
 
 export function RoomsProvider({ children }: { children: ReactNode }) {
+  const socket = useSocket();
+
   const [rooms, setRooms] = useState<Room[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -76,6 +79,22 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
       return [updated, ...prev.filter((r) => r.id !== room.id)];
     });
   }, []);
+
+  useEffect(() => {
+    const handleRoomNew = (room: Room) => {
+      setRooms((prev) =>
+        prev.some((r) => r.id === room.id) ? prev : [room, ...prev],
+      );
+    };
+
+    socket.on("room:new", handleRoomNew);
+    socket.on("message:new", noteMessage);
+
+    return () => {
+      socket.off("room:new", handleRoomNew);
+      socket.off("message:new", noteMessage);
+    };
+  }, [socket, noteMessage]);
 
   const selectedRoom = useMemo(
     () => rooms.find((room) => room.id === selectedId) ?? null,

@@ -3,6 +3,7 @@ import { messageService } from "../api/services";
 import type { ChatMessage, Message } from "../types/message";
 import { getErrorMessage } from "../utils/getErrorMessage";
 import { useAuth } from "./useAuth";
+import { useSocket } from "./useSocket";
 
 const PAGE_SIZE = 30;
 
@@ -11,6 +12,7 @@ export function useMessages(
   onSent?: (message: Message) => void,
 ) {
   const { user } = useAuth();
+  const socket = useSocket();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -37,6 +39,22 @@ export function useMessages(
     return () => controller.abort();
   }, [roomId]);
 
+  useEffect(() => {
+    const handleNew = (message: Message) => {
+      if (message.roomId !== roomId) return;
+      setMessages((prev) =>
+        prev.some((m) => m.id === message.id)
+          ? prev
+          : [...prev, { ...message, clientKey: message.id }],
+      );
+    };
+
+    socket.on("message:new", handleNew);
+    return () => {
+      socket.off("message:new", handleNew);
+    };
+  }, [socket, roomId]);
+
   const loadMore = useCallback(async () => {
     const oldest = messages[0];
     if (!oldest || !hasMore || isLoadingMore) return;
@@ -60,11 +78,12 @@ export function useMessages(
     async (tempId: string, content: string) => {
       try {
         const res = await messageService.sendMessage(roomId, content);
-        setMessages((prev) =>
-          prev.map((m) =>
+        setMessages((prev) => {
+          const withoutLiveCopy = prev.filter((m) => m.id !== res.message.id);
+          return withoutLiveCopy.map((m) =>
             m.id === tempId ? { ...res.message, clientKey: tempId } : m,
-          ),
-        );
+          );
+        });
         onSent?.(res.message);
       } catch {
         setMessages((prev) =>
