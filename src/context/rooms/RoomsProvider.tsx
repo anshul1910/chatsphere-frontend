@@ -9,6 +9,7 @@ import { roomService } from "../../api/services";
 import { getErrorMessage } from "../../utils/getErrorMessage";
 import type { CreateGroupPayload, Room } from "../../types/room";
 import { RoomsContext, type RoomsContextValue } from "./RoomsContext";
+import type { Message } from "../../types/message";
 
 export function RoomsProvider({ children }: { children: ReactNode }) {
   const [rooms, setRooms] = useState<Room[]>([]);
@@ -57,6 +58,25 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
     setSelectedId(id);
   }, []);
 
+  const noteMessage = useCallback((message: Message) => {
+    setRooms((prev) => {
+      const room = prev.find((r) => r.id === message.roomId);
+      if (!room) return prev;
+
+      const updated: Room = {
+        ...room,
+        lastMessage: {
+          id: message.id,
+          content: message.content,
+          senderId: message.sender.id,
+          createdAt: message.createdAt,
+        },
+        updatedAt: message.createdAt,
+      };
+      return [updated, ...prev.filter((r) => r.id !== room.id)];
+    });
+  }, []);
+
   const selectedRoom = useMemo(
     () => rooms.find((room) => room.id === selectedId) ?? null,
     [rooms, selectedId],
@@ -72,6 +92,7 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
       openDm,
       createGroup,
       reload,
+      noteMessage,
     }),
     [
       rooms,
@@ -82,6 +103,7 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
       openDm,
       createGroup,
       reload,
+      noteMessage,
     ],
   );
 

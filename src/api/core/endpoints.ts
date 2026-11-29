@@ -17,4 +17,8 @@ export const API_ENDPOINTS = {
     GROUP: "/rooms/group",
     BY_ID: (id: string) => `/rooms/${encodeURIComponent(id)}`,
   },
+  MESSAGES: {
+    BY_ROOM: (roomId: string) =>
+      `/rooms/${encodeURIComponent(roomId)}/messages`,
+  },
 } as const;

@@ -1,3 +1,4 @@
+import { useAuth } from "../../hooks/useAuth";
 import type { Room } from "../../types/room";
 import { Avatar } from "../common/Avatar";
 
@@ -8,6 +9,12 @@ interface RoomListItemProps {
 }
 
 export function RoomListItem({ room, selected, onSelect }: RoomListItemProps) {
+  const { user } = useAuth();
+  const last = room.lastMessage;
+  const preview = last
+    ? `${last.senderId === user?.id ? "You: " : ""}${last.content}`
+    : "No messages yet";
+
   return (
     <button
       type="button"
@@ -25,7 +32,7 @@ export function RoomListItem({ room, selected, onSelect }: RoomListItemProps) {
           {room.name}
         </span>
         <span className="block truncate text-sm text-fg-3">
-          {room.isGroup ? `${room.members.length} members` : "Direct message"}
+          {preview}
         </span>
       </span>
     </button>

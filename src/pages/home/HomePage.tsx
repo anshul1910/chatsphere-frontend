@@ -12,6 +12,7 @@ import { useRooms } from "../../hooks/useRooms";
 import type { PublicUser } from "../../types/user";
 import { getErrorMessage } from "../../utils/getErrorMessage";
 import { NewGroupModal } from "../../components/rooms/NewGroupModal";
+import { MessagePane } from "../../components/chat/MessagePane";
 
 export function HomePage() {
   const { user, logout } = useAuth();
@@ -114,9 +115,7 @@ export function HomePage() {
                     </p>
                   </div>
                 </header>
-                <div className="grid flex-1 place-items-center p-6 text-center text-fg-3">
-                  Messages will appear here in the next feature.
-                </div>
+                <MessagePane key={selectedRoom.id} room={selectedRoom} />
               </>
             ) : (
               <div className="grid flex-1 place-items-center p-6 text-center">

@@ -6,6 +6,7 @@ export interface Room {
   name: string;
   avatar: string;
   members: PublicUser[];
+  lastMessage: RoomLastMessage | null;
   createdBy: string;
   createdAt: string;
   updatedAt: string;
@@ -24,4 +25,11 @@ export interface RoomResponse {
 export interface RoomsResponse {
   success: true;
   rooms: Room[];
+}
+
+export interface RoomLastMessage {
+  id: string;
+  content: string;
+  senderId: string;
+  createdAt: string;
 }

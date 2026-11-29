@@ -1,0 +1,116 @@
+import { useLayoutEffect, useRef } from "react";
+import { useAuth } from "../../hooks/useAuth";
+import type { ChatMessage } from "../../types/message";
+import { Button } from "../common/Button";
+import { MessageBubble } from "./MessageBubble";
+
+interface MessageListProps {
+  messages: ChatMessage[];
+  isLoading: boolean;
+  isLoadingMore: boolean;
+  hasMore: boolean;
+  error: string | null;
+  isGroup: boolean;
+  onLoadMore: () => void;
+  onRetry: (id: string) => void;
+}
+
+const keyOf = (message: ChatMessage) => message.clientKey ?? message.id;
+
+export function MessageList({
+  messages,
+  isLoading,
+  isLoadingMore,
+  hasMore,
+  error,
+  isGroup,
+  onLoadMore,
+  onRetry,
+}: MessageListProps) {
+  const { user } = useAuth();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prevFirstKey = useRef<string | null>(null);
+  const prevLastKey = useRef<string | null>(null);
+  const prevScrollHeight = useRef(0);
+
+  useLayoutEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const first = messages[0] ? keyOf(messages[0]) : null;
+    const last = messages.at(-1) ? keyOf(messages.at(-1)!) : null;
+
+    if (
+      prevFirstKey.current !== null &&
+      first !== prevFirstKey.current &&
+      last === prevLastKey.current
+    ) {
+      el.scrollTop += el.scrollHeight - prevScrollHeight.current;
+    } else if (last !== prevLastKey.current) {
+      el.scrollTo({
+        top: el.scrollHeight,
+        behavior: prevLastKey.current === null ? "instant" : "smooth",
+      });
+    }
+
+    prevFirstKey.current = first;
+    prevLastKey.current = last;
+    prevScrollHeight.current = el.scrollHeight;
+  }, [messages]);
+
+  return (
+    <div
+      ref={containerRef}
+      className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4"
+    >
+      {isLoading && (
+        <div className="flex flex-col gap-3" aria-busy="true">
+          <div className="h-11 w-2/5 animate-pulse rounded-2xl bg-glass" />
+          <div className="ml-auto h-11 w-1/3 animate-pulse rounded-2xl bg-glass" />
+          <div className="h-11 w-1/2 animate-pulse rounded-2xl bg-glass" />
+        </div>
+      )}
+
+      {error && (
+        <p role="alert" className="text-center text-sm text-danger">
+          {error}
+        </p>
+      )}
+
+      {!isLoading && !error && messages.length === 0 && (
+        <p className="m-auto text-center text-fg-3">
+          No messages yet. Say hello!
+        </p>
+      )}
+
+      {hasMore && (
+        <div className="flex justify-center">
+          <Button
+            variant="glass"
+            isLoading={isLoadingMore}
+            onClick={onLoadMore}
+          >
+            Load older messages
+          </Button>
+        </div>
+      )}
+
+      {messages.map((message, index) => {
+        const isOwn = message.sender.id === user?.id;
+        const previous = messages[index - 1];
+        const showSender =
+          isGroup && !isOwn && previous?.sender.id !== message.sender.id;
+
+        return (
+          <MessageBubble
+            key={keyOf(message)}
+            message={message}
+            isOwn={isOwn}
+            showSender={showSender}
+            onRetry={onRetry}
+          />
+        );
+      })}
+    </div>
+  );
+}
