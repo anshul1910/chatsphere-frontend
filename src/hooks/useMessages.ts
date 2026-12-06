@@ -20,15 +20,23 @@ export function useMessages(
   const [hasMore, setHasMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const fetchLatest = useCallback(
+    async (signal?: AbortSignal) => {
+      const res = await messageService.listMessages(
+        roomId,
+        { limit: PAGE_SIZE },
+        signal,
+      );
+      setMessages(res.messages);
+      setHasMore(res.hasMore);
+    },
+    [roomId],
+  );
+
   useEffect(() => {
     const controller = new AbortController();
 
-    messageService
-      .listMessages(roomId, { limit: PAGE_SIZE }, controller.signal)
-      .then((res) => {
-        setMessages(res.messages);
-        setHasMore(res.hasMore);
-      })
+    fetchLatest(controller.signal)
       .catch((err: unknown) => {
         if (controller.signal.aborted) return;
         setError(getErrorMessage(err));
@@ -38,7 +46,18 @@ export function useMessages(
       });
 
     return () => controller.abort();
-  }, [roomId]);
+  }, [fetchLatest]);
+
+  // After a dropped connection, catch up on what we missed
+  useEffect(() => {
+    const handleReconnect = () => {
+      fetchLatest().catch(() => undefined);
+    };
+    socket.io.on("reconnect", handleReconnect);
+    return () => {
+      socket.io.off("reconnect", handleReconnect);
+    };
+  }, [socket, fetchLatest]);
 
   useEffect(() => {
     const handleNew = (message: Message) => {

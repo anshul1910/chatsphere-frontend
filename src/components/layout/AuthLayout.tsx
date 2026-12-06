@@ -9,7 +9,7 @@ interface AuthLayoutProps {
 
 export function AuthLayout({ hero, children }: AuthLayoutProps) {
   return (
-    <div className="relative flex min-h-screen flex-col gap-7 overflow-hidden px-6 py-9 md:px-16">
+    <div className="relative flex min-h-dvh flex-col gap-7 overflow-hidden px-6 py-9 md:px-16">
       <div className="orb -left-40 -top-44 size-140 bg-brand" />
       <div className="orb -bottom-40 -right-36 size-120 bg-signal" />
       <div className="orb right-96 top-20 hidden size-80 bg-pulse lg:block" />

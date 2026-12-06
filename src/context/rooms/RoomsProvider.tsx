@@ -120,6 +120,15 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
     };
   }, [socket, noteMessage, myId]);
 
+  // After a dropped connection, anything that happened meanwhile was missed
+  useEffect(() => {
+    const handleReconnect = () => void reload();
+    socket.io.on("reconnect", handleReconnect);
+    return () => {
+      socket.io.off("reconnect", handleReconnect);
+    };
+  }, [socket, reload]);
+
   const selectedRoom = useMemo(
     () => rooms.find((room) => room.id === selectedId) ?? null,
     [rooms, selectedId],

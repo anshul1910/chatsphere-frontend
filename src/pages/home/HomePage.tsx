@@ -13,6 +13,7 @@ import { getErrorMessage } from "../../utils/getErrorMessage";
 import { NewGroupModal } from "../../components/rooms/NewGroupModal";
 import { MessagePane } from "../../components/chat/MessagePane";
 import { ChatHeader } from "../../components/chat/ChatHeader";
+import { ConnectionBanner } from "../../components/common/ConnectionBanner";
 
 export function HomePage() {
   const { user, logout } = useAuth();
@@ -45,11 +46,13 @@ export function HomePage() {
   if (!user) return null;
 
   return (
-    <div className="relative h-screen overflow-hidden p-3 md:p-5">
+    <div className="relative h-dvh overflow-hidden p-3 md:p-5">
       <div className="orb -left-40 -top-44 size-140 bg-brand" />
       <div className="orb -right-36 -bottom-40 size-120 bg-signal" />
 
       <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col gap-3">
+        <ConnectionBanner />
+
         {actionError && (
           <div
             role="alert"
