@@ -40,7 +40,7 @@ export function Modal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-50 flex animate-fade-in justify-center bg-scrim p-6 backdrop-blur-sm ${
+      className={`fixed inset-0 z-50 flex animate-fade-in justify-center bg-scrim p-6 ${
         position === "top" ? "items-start pt-24" : "items-center"
       }`}
       onMouseDown={(event) => {
@@ -52,21 +52,18 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         aria-label={title ? undefined : "Dialog"}
-        className="w-full max-w-lg animate-pop-in rounded-[28px] border border-line bg-glass-2 p-6 shadow-(--shadow) backdrop-blur-[26px] md:p-7"
+        className="w-full max-w-lg animate-pop-in rounded-xl border border-line bg-surface p-6 shadow-(--shadow)"
       >
         {title && (
           <div className="mb-5 flex items-center justify-between gap-4">
-            <h2
-              id={titleId}
-              className="font-display text-2xl font-bold text-fg"
-            >
+            <h2 id={titleId} className="text-xl font-semibold text-fg">
               {title}
             </h2>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="grid size-10 cursor-pointer place-items-center rounded-xl border border-line bg-glass text-fg transition duration-150 hover:brightness-110 active:scale-97"
+              className="grid size-11 cursor-pointer place-items-center rounded-lg border border-line-strong text-fg transition-colors duration-150 hover:bg-hover"
             >
               <XIcon />
             </button>

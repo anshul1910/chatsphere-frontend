@@ -44,7 +44,7 @@ export function MessageComposer({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex items-end gap-3 border-t border-line p-4"
+      className="flex items-end gap-3 border-t border-line bg-surface px-4 pt-3 pb-4 md:px-5"
     >
       <textarea
         rows={1}
@@ -61,13 +61,13 @@ export function MessageComposer({
         }}
         onBlur={onStopTyping}
         onKeyDown={handleKeyDown}
-        className="field-sizing-content max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-line bg-field px-4 py-3 text-fg transition duration-150 placeholder:text-fg-3 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+        className="field-sizing-content max-h-32 min-h-12 flex-1 resize-none rounded-lg border border-line-strong bg-surface px-3 py-3 text-[15px] text-fg transition-colors duration-150 placeholder:text-fg-3 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent disabled:opacity-60"
       />
       <button
         type="submit"
         disabled={!canSend}
         aria-label="Send message"
-        className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-2xl bg-action text-white transition duration-150 hover:brightness-110 active:scale-90 disabled:cursor-not-allowed disabled:opacity-50"
+        className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-lg bg-action text-white transition-colors duration-150 hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
       >
         <SendIcon />
       </button>

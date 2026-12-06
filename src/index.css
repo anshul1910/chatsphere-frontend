@@ -2,75 +2,158 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Brand colors (fixed, same in both themes) */
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #6d4aff;
-  --color-brand-deep: #4f46e5;
-  --color-signal: #22d3ee;
-  --color-pulse: #ff5cc8;
 }
 
 /* Theme-aware colors: Tailwind classes read these variables */
 @theme inline {
-  --color-app: var(--bg);
-  --color-surface: var(--bg2);
-  --color-fg: var(--tx);
-  --color-fg-2: var(--tx2);
-  --color-fg-3: var(--tx3);
-  --color-accent: var(--acc);
-  --color-glass: var(--glass);
-  --color-glass-2: var(--glass2);
+  --color-app: var(--app);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
   --color-line: var(--line);
-  --color-field: var(--inp);
+  --color-line-strong: var(--line2);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg2);
+  --color-fg-3: var(--fg3);
+  --color-accent: var(--acc);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-h);
+  --color-soft: var(--soft);
+  --color-bubble-in: var(--bin);
+  --color-highlight: var(--hl);
+  --color-highlight-fg: var(--hl-fg);
   --color-ok: var(--ok);
   --color-danger: var(--err);
+  --color-danger-soft: var(--err-soft);
   --color-scrim: var(--scrim);
+
+  --color-side: var(--side);
+  --color-panel: var(--panel);
+  --color-panel-fg: var(--pfg);
+  --color-panel-fg-2: var(--pfg2);
+  --color-panel-line: var(--pline);
+
+  --color-tint-1: var(--t1b);
+  --color-tint-1-fg: var(--t1f);
+  --color-tint-2: var(--t2b);
+  --color-tint-2-fg: var(--t2f);
+  --color-tint-3: var(--t3b);
+  --color-tint-3-fg: var(--t3f);
+  --color-tint-4: var(--t4b);
+  --color-tint-4-fg: var(--t4f);
+  --color-tint-5: var(--t5b);
+  --color-tint-5-fg: var(--t5f);
+  --color-tint-6: var(--t6b);
+  --color-tint-6-fg: var(--t6f);
 }
 
-/* Light theme (default values) */
+/* Midnight and amber: light theme (default values) */
 :root {
-  --bg: #f0eeff;
-  --bg2: #ffffff;
-  --tx: #1a1735;
-  --tx2: #3f3c6b;
-  --tx3: #5f5c8a;
-  --acc: #0e7490;
-  --glass: rgba(255, 255, 255, 0.62);
-  --glass2: rgba(255, 255, 255, 0.92);
-  --line: rgba(88, 70, 180, 0.16);
-  --inp: rgba(255, 255, 255, 0.8);
-  --ok: #059669;
-  --err: #e11d48;
-  --shadow: 0 20px 50px rgba(88, 70, 180, 0.18);
-  --scrim: rgba(26, 23, 53, 0.35);
-  --orb-opacity: 0.42;
+  --app: #f5f1e9;
+  --surface: #ffffff;
+  --hover: #eee9df;
+  --line: #e4ded2;
+  --line2: #c9c2b3;
+  --fg: #1a1e2b;
+  --fg2: #444a5c;
+  --fg3: #5e6477;
+  --acc: #2a4a8c;
+  --action: #223466;
+  --action-h: #17254c;
+  --soft: #e7eaf4;
+  --bin: #ffffff;
+  --hl: #f2a93b;
+  --hl-fg: #1a1e2b;
+  --ok: #17814f;
+  --err: #b42318;
+  --err-soft: #fdecea;
+  --scrim: rgba(20, 27, 48, 0.5);
+  --shadow: 0 12px 32px rgba(20, 24, 34, 0.18);
+
+  /* Sidebar and sign-in panel stay navy in both themes */
+  --side: #141b30;
+  --side-fg: #f1eee6;
+  --side-fg2: #c9cedd;
+  --side-fg3: #9ea6be;
+  --side-hover: rgba(255, 255, 255, 0.06);
+  --side-sel: rgba(255, 255, 255, 0.11);
+  --side-line: rgba(255, 255, 255, 0.1);
+  --side-line2: rgba(255, 255, 255, 0.24);
+  --panel: #141b30;
+  --pfg: #f1eee6;
+  --pfg2: #b6bdd2;
+  --pline: rgba(255, 255, 255, 0.14);
+
+  /* Avatar tints, picked from the username */
+  --t1b: #dce9e3;
+  --t1f: #1f5a49;
+  --t2b: #e3e6f4;
+  --t2f: #33427a;
+  --t3b: #f3e3dc;
+  --t3f: #8a3b22;
+  --t4b: #f1ebd3;
+  --t4f: #6b5410;
+  --t5b: #e8e1ee;
+  --t5f: #5b3a78;
+  --t6b: #dde8ee;
+  --t6f: #245a73;
 }
 
 /* Dark theme */
 .dark {
-  --bg: #0a0918;
-  --bg2: #14122e;
-  --tx: #f3f2ff;
-  --tx2: #c3c1e2;
-  --tx3: #9c9ac4;
-  --acc: #67e8f9;
-  --glass: rgba(255, 255, 255, 0.06);
-  --glass2: rgba(255, 255, 255, 0.11);
-  --line: rgba(255, 255, 255, 0.13);
-  --inp: rgba(255, 255, 255, 0.07);
-  --ok: #34d399;
-  --err: #fb7185;
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  --scrim: rgba(6, 5, 18, 0.62);
-  --orb-opacity: 0.5;
+  --app: #0f1424;
+  --surface: #171d31;
+  --hover: #1f2640;
+  --line: #262e48;
+  --line2: #38425f;
+  --fg: #eef0f6;
+  --fg2: #c3c8d8;
+  --fg3: #9aa2ba;
+  --acc: #8fa8e8;
+  --action: #3558b0;
+  --action-h: #2a4893;
+  --soft: #1d2644;
+  --bin: #1f2640;
+  --hl: #f2a93b;
+  --hl-fg: #141b30;
+  --ok: #4cc38a;
+  --err: #f2877d;
+  --err-soft: #3a1f1d;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  --side: #0b1020;
+  --side-fg: #eef0f6;
+  --side-fg2: #c3c8d8;
+  --side-fg3: #8e97b3;
+  --side-hover: rgba(255, 255, 255, 0.05);
+  --side-sel: rgba(255, 255, 255, 0.1);
+  --side-line: rgba(255, 255, 255, 0.08);
+  --side-line2: rgba(255, 255, 255, 0.2);
+  --panel: #0b1020;
+  --pfg: #eef0f6;
+  --pfg2: #aeb6ce;
+  --pline: rgba(255, 255, 255, 0.12);
+
+  --t1b: #23403a;
+  --t1f: #9fd8c4;
+  --t2b: #2a3050;
+  --t2f: #b4bef0;
+  --t3b: #4a2d24;
+  --t3f: #f0b7a2;
+  --t4b: #433a1c;
+  --t4f: #e6d18a;
+  --t5b: #3b2d4a;
+  --t5f: #d4bdeb;
+  --t6b: #233e4b;
+  --t6f: #a9d3e6;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--tx);
+  background: var(--app);
+  color: var(--fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   transition:
@@ -84,47 +167,41 @@ body {
   outline-offset: 2px;
 }
 
-/* The glassmorphism recipe */
-@utility glass {
-  background: var(--glass);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(26px) saturate(150%);
-  box-shadow: var(--shadow);
-}
-
-@utility bg-action {
-  background: linear-gradient(135deg, #6d4aff, #4f46e5);
-}
-
-@utility orb {
-  position: absolute;
-  z-index: 0;
-  border-radius: 9999px;
-  filter: blur(100px);
-  opacity: var(--orb-opacity);
-  pointer-events: none;
+/* Everything inside the dark sidebar reuses the normal color classes:
+   this swaps the variables they read, so no component needs a special case */
+@utility sidebar-scope {
+  --surface: var(--side);
+  --hover: var(--side-hover);
+  --line: var(--side-line);
+  --line2: var(--side-line2);
+  --fg: var(--side-fg);
+  --fg2: var(--side-fg2);
+  --fg3: var(--side-fg3);
+  --soft: var(--side-sel);
+  --acc: var(--side-fg);
+  --err: #f2877d;
+  --err-soft: rgba(242, 135, 125, 0.12);
 }
 
 @utility bubble-in {
-  background: var(--glass2);
+  background: var(--bin);
   border: 1px solid var(--line);
-  border-radius: 18px 18px 18px 6px;
-  padding: 11px 15px;
+  border-radius: 12px 12px 12px 4px;
+  padding: 9px 14px;
 }
 
 @utility bubble-out {
-  background: linear-gradient(135deg, #6d4aff, #4f46e5);
+  background: var(--action);
   color: #fff;
-  border-radius: 18px 18px 6px 18px;
-  padding: 11px 15px;
-  box-shadow: 0 8px 24px rgba(109, 74, 255, 0.35);
+  border-radius: 12px 12px 4px 12px;
+  padding: 10px 14px;
 }
 
 @keyframes typing {
   0%,
   60%,
   100% {
-    opacity: 0.3;
+    opacity: 0.35;
     transform: translateY(0);
   }
   30% {
@@ -135,10 +212,10 @@ body {
 
 @utility typing-dot {
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 9999px;
-  background: var(--tx3);
+  background: var(--fg3);
   animation: typing 1.2s infinite;
 }
 

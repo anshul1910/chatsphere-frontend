@@ -131,13 +131,13 @@ function ProfileForm({ onClose }: { onClose: () => void }) {
         <div className="flex gap-2">
           <Button
             type="button"
-            variant="glass"
+            variant="secondary"
             onClick={() => fileInputRef.current?.click()}
           >
             Choose photo
           </Button>
           {shownSrc && (
-            <Button type="button" variant="glass" onClick={handleRemove}>
+            <Button type="button" variant="secondary" onClick={handleRemove}>
               Remove photo
             </Button>
           )}
@@ -160,7 +160,7 @@ function ProfileForm({ onClose }: { onClose: () => void }) {
       {formError && (
         <div
           role="alert"
-          className="rounded-2xl border border-danger bg-glass-2 px-4 py-3 text-sm text-danger"
+          className="rounded-lg border border-danger bg-danger-soft px-4 py-3 text-sm text-danger"
         >
           {formError}
         </div>
@@ -170,7 +170,7 @@ function ProfileForm({ onClose }: { onClose: () => void }) {
         <Button type="submit" isLoading={isSaving} className="flex-1">
           Save changes
         </Button>
-        <Button type="button" variant="glass" onClick={onClose}>
+        <Button type="button" variant="secondary" onClick={onClose}>
           Cancel
         </Button>
       </div>

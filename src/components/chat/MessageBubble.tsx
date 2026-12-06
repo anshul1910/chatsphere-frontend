@@ -57,20 +57,20 @@ export function MessageBubble({
       }`}
     >
       {showSender && (
-        <span className="mb-1 px-1 text-xs font-semibold text-accent">
+        <span className="px-1 pb-1 text-xs font-semibold text-accent">
           {message.sender.username}
         </span>
       )}
 
       <div
-        className={`max-w-4/5 whitespace-pre-wrap wrap-break-word transition-opacity duration-200 ${
+        className={`max-w-4/5 text-[15px] leading-5.5 wrap-break-word whitespace-pre-wrap transition-opacity duration-200 ${
           isOwn ? "bubble-out" : "bubble-in text-fg"
         } ${isSending ? "opacity-60" : ""}`}
       >
         {message.content}
       </div>
 
-      <div className="mt-1 flex items-center gap-2 px-1 text-xs text-fg-3">
+      <div className="mt-1 flex items-center gap-1.5 px-1 text-xs text-fg-3">
         {isFailed ? (
           <>
             <span className="text-danger">Not sent</span>

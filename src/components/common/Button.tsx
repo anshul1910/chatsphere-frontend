@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "glass";
+type Variant = "primary" | "secondary" | "ghost" | "link";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -8,11 +8,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-[15px] font-semibold transition duration-150 ease-smooth hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-97 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100";
+  "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-action text-white shadow-[0_10px_28px_rgba(109,74,255,0.45)]",
-  glass: "border border-line bg-glass-2 text-fg",
+  primary: "bg-action text-white hover:bg-action-hover",
+  secondary: "border border-line-strong bg-surface text-fg hover:bg-hover",
+  ghost: "text-fg-2 hover:bg-hover",
+  link: "text-accent hover:underline",
 };
 
 export function Button({

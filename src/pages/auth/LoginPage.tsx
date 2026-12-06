@@ -54,7 +54,9 @@ export function LoginPage() {
 
   return (
     <AuthLayout hero={<LoginHero />}>
-      <h2 className="font-display text-3xl font-bold text-fg">Welcome back</h2>
+      <h2 className="text-[28px] leading-9 font-semibold text-fg">
+        Welcome back
+      </h2>
       <p className="mt-2 text-[15px] text-fg-2">
         Sign in to continue your conversations.
       </p>
@@ -62,7 +64,7 @@ export function LoginPage() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="mt-7 flex flex-col gap-4"
+        className="mt-7 flex flex-col gap-4.5"
       >
         <TextField
           label="Email"
@@ -86,7 +88,7 @@ export function LoginPage() {
         {formError && (
           <div
             role="alert"
-            className="rounded-2xl border border-danger bg-glass-2 px-4 py-3 text-sm text-danger"
+            className="rounded-lg border border-danger bg-danger-soft px-4 py-3 text-sm text-danger"
           >
             {formError}
           </div>

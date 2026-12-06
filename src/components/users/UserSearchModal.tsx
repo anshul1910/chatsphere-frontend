@@ -31,15 +31,11 @@ function SearchPanel({ onSelect }: { onSelect: (user: PublicUser) => void }) {
           placeholder="Search by username or exact email"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="w-full rounded-2xl border border-line bg-field py-4 pr-4 pl-12 text-[17px] text-fg transition duration-150 placeholder:text-fg-3 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="h-13 w-full rounded-lg border border-line-strong bg-surface pr-4 pl-12 text-base text-fg transition-colors duration-150 placeholder:text-fg-3 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
         />
       </div>
 
-      <p className="mt-5 mb-2 px-1 text-xs font-semibold tracking-[0.14em] text-fg-3 uppercase">
-        People
-      </p>
-
-      <div className="min-h-44" aria-live="polite">
+      <div className="mt-3 min-h-44" aria-live="polite">
         {trimmed.length < 2 && (
           <p className="px-1 py-6 text-sm text-fg-3">
             Type at least 2 characters to search.
@@ -56,8 +52,8 @@ function SearchPanel({ onSelect }: { onSelect: (user: PublicUser) => void }) {
           <div className="flex flex-col gap-1" aria-label="Searching">
             {[0, 1, 2].map((item) => (
               <div key={item} className="flex items-center gap-3 p-3">
-                <div className="size-11 animate-pulse rounded-full bg-glass-2" />
-                <div className="h-3 w-1/3 animate-pulse rounded bg-glass-2" />
+                <div className="size-11 animate-pulse rounded-full bg-hover" />
+                <div className="h-3 w-1/3 animate-pulse rounded bg-hover" />
               </div>
             ))}
           </div>
@@ -77,13 +73,13 @@ function SearchPanel({ onSelect }: { onSelect: (user: PublicUser) => void }) {
                   type="button"
                   onClick={() => onSelect(user)}
                   style={{ animationDelay: `${index * 40}ms` }}
-                  className="flex w-full animate-fade-up cursor-pointer items-center gap-3 rounded-2xl border border-transparent p-3 text-left transition duration-150 hover:border-line hover:bg-glass active:scale-99 focus-visible:outline-2 focus-visible:outline-accent"
+                  className="flex w-full animate-fade-up cursor-pointer items-center gap-3 rounded-lg p-2.5 text-left transition-colors duration-150 hover:bg-hover focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <Avatar username={user.username} src={user.avatar} />
-                  <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-fg">
+                  <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-fg">
                     {user.username}
                   </span>
-                  <span className="rounded-xl border border-line bg-glass px-3.5 py-2 text-sm font-semibold text-fg">
+                  <span className="grid h-11 place-items-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-semibold text-fg">
                     Message
                   </span>
                 </button>

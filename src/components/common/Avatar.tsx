@@ -9,13 +9,14 @@ interface AvatarProps {
   online?: boolean;
 }
 
-const gradients = [
-  "from-[#6d4aff] to-[#4f46e5]",
-  "from-[#0e7490] to-[#155e75]",
-  "from-[#be185d] to-[#9d174d]",
-  "from-[#047857] to-[#065f46]",
-  "from-[#b45309] to-[#92400e]",
-  "from-[#7c3aed] to-[#5b21b6]",
+// Flat tints (no gradients). The same username always gets the same tint.
+const tints = [
+  "bg-tint-1 text-tint-1-fg",
+  "bg-tint-2 text-tint-2-fg",
+  "bg-tint-3 text-tint-3-fg",
+  "bg-tint-4 text-tint-4-fg",
+  "bg-tint-5 text-tint-5-fg",
+  "bg-tint-6 text-tint-6-fg",
 ];
 
 const sizes: Record<AvatarSize, string> = {
@@ -24,12 +25,12 @@ const sizes: Record<AvatarSize, string> = {
   lg: "size-24 text-3xl",
 };
 
-function pickGradient(seed: string): string {
+function pickTint(seed: string): string {
   let hash = 0;
   for (const char of seed) {
     hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
   }
-  return gradients[hash % gradients.length] ?? gradients[0] ?? "";
+  return tints[hash % tints.length] ?? tints[0] ?? "";
 }
 
 export function Avatar({ username, src, size = "md", online }: AvatarProps) {
@@ -38,7 +39,7 @@ export function Avatar({ username, src, size = "md", online }: AvatarProps) {
 
   return (
     <span
-      className={`relative grid shrink-0 place-items-center rounded-full bg-linear-to-br font-display font-semibold text-white ${pickGradient(username)} ${sizes[size]}`}
+      className={`relative grid shrink-0 place-items-center rounded-full font-semibold ${pickTint(username)} ${sizes[size]}`}
     >
       {showImage ? (
         <img
@@ -52,7 +53,7 @@ export function Avatar({ username, src, size = "md", online }: AvatarProps) {
       )}
       {online !== undefined && (
         <span
-          className={`absolute -right-px -bottom-px size-3.25 rounded-full border-[2.5px] border-surface ${
+          className={`absolute -right-px -bottom-px size-3.25 rounded-full border-[2.5px] [border-color:var(--surface)] ${
             online ? "bg-ok" : "bg-fg-3"
           }`}
           role="img"

@@ -7,7 +7,7 @@ export function ConnectionBanner() {
   return (
     <div
       role="status"
-      className="animate-fade-in rounded-2xl border border-line bg-glass-2 px-4 py-3 text-sm text-fg-2"
+      className="mx-4 mt-3 animate-fade-in rounded-lg border border-line-strong bg-hover px-4 py-2.5 text-sm text-fg-2"
     >
       Connection lost. Reconnecting…
     </div>

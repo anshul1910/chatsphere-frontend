@@ -27,12 +27,12 @@ export function ChatHeader({ room, onBack }: ChatHeaderProps) {
       : "Offline";
 
   return (
-    <header className="flex items-center gap-3 border-b border-line p-4">
+    <header className="flex h-18 shrink-0 items-center gap-3 border-b border-line bg-surface px-4 md:px-5">
       <button
         type="button"
         onClick={onBack}
         aria-label="Back to chats"
-        className="grid size-10 cursor-pointer place-items-center rounded-xl border border-line bg-glass text-fg transition duration-150 hover:brightness-110 active:scale-97 md:hidden"
+        className="grid size-11 cursor-pointer place-items-center rounded-lg border border-line-strong text-fg transition-colors duration-150 hover:bg-hover md:hidden"
       >
         <ChevronLeftIcon />
       </button>
@@ -42,7 +42,7 @@ export function ChatHeader({ room, onBack }: ChatHeaderProps) {
         online={partner ? partnerOnline : undefined}
       />
       <div className="min-w-0">
-        <h2 className="truncate font-display text-lg font-bold text-fg">
+        <h2 className="truncate text-base font-semibold text-fg">
           {room.name}
         </h2>
         <p

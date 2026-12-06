@@ -84,7 +84,7 @@ function GroupForm({ onClose }: { onClose: () => void }) {
           {members.map((member) => (
             <li
               key={member.id}
-              className="flex animate-pop-in items-center gap-2 rounded-full border border-line bg-glass py-1 pr-2 pl-1"
+              className="flex animate-pop-in items-center gap-2 rounded-full border border-line-strong bg-surface py-1 pr-1 pl-1"
             >
               <Avatar
                 username={member.username}
@@ -98,7 +98,7 @@ function GroupForm({ onClose }: { onClose: () => void }) {
                 type="button"
                 onClick={() => removeMember(member.id)}
                 aria-label={`Remove ${member.username}`}
-                className="grid size-6 cursor-pointer place-items-center rounded-full text-fg-2 transition duration-150 hover:bg-glass-2 active:scale-90"
+                className="grid size-7 cursor-pointer place-items-center rounded-full text-fg-2 transition-colors duration-150 hover:bg-hover"
               >
                 <XIcon width={14} height={14} />
               </button>
@@ -140,7 +140,7 @@ function GroupForm({ onClose }: { onClose: () => void }) {
                   <button
                     type="button"
                     onClick={() => addMember(user)}
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-transparent p-2 text-left transition duration-150 hover:border-line hover:bg-glass active:scale-99"
+                    className="flex w-full cursor-pointer items-center gap-3 rounded-lg p-2 text-left transition-colors duration-150 hover:bg-hover"
                   >
                     <Avatar
                       username={user.username}
@@ -164,7 +164,7 @@ function GroupForm({ onClose }: { onClose: () => void }) {
       {formError && (
         <div
           role="alert"
-          className="rounded-2xl border border-danger bg-glass-2 px-4 py-3 text-sm text-danger"
+          className="rounded-lg border border-danger bg-danger-soft px-4 py-3 text-sm text-danger"
         >
           {formError}
         </div>
@@ -174,7 +174,7 @@ function GroupForm({ onClose }: { onClose: () => void }) {
         <Button type="submit" isLoading={isSaving} className="flex-1">
           Create group
         </Button>
-        <Button type="button" variant="glass" onClick={onClose}>
+        <Button type="button" variant="secondary" onClick={onClose}>
           Cancel
         </Button>
       </div>

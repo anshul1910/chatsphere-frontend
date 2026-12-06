@@ -84,13 +84,13 @@ export function MessageList({
   return (
     <div
       ref={containerRef}
-      className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4"
+      className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4 md:px-6 md:py-5"
     >
       {isLoading && (
         <div className="flex flex-col gap-3" aria-busy="true">
-          <div className="h-11 w-2/5 animate-pulse rounded-2xl bg-glass" />
-          <div className="ml-auto h-11 w-1/3 animate-pulse rounded-2xl bg-glass" />
-          <div className="h-11 w-1/2 animate-pulse rounded-2xl bg-glass" />
+          <div className="h-11 w-2/5 animate-pulse rounded-xl bg-hover" />
+          <div className="ml-auto h-11 w-1/3 animate-pulse rounded-xl bg-hover" />
+          <div className="h-11 w-1/2 animate-pulse rounded-xl bg-hover" />
         </div>
       )}
 
@@ -109,7 +109,7 @@ export function MessageList({
       {hasMore && (
         <div className="flex justify-center">
           <Button
-            variant="glass"
+            variant="link"
             isLoading={isLoadingMore}
             onClick={onLoadMore}
           >

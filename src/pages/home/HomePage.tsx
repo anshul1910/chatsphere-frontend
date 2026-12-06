@@ -46,86 +46,78 @@ export function HomePage() {
   if (!user) return null;
 
   return (
-    <div className="relative h-dvh overflow-hidden p-3 md:p-5">
-      <div className="orb -left-40 -top-44 size-140 bg-brand" />
-      <div className="orb -right-36 -bottom-40 size-120 bg-signal" />
+    <div className="flex h-dvh flex-col bg-app text-fg">
+      <ConnectionBanner />
 
-      <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col gap-3">
-        <ConnectionBanner />
-
-        {actionError && (
-          <div
-            role="alert"
-            className="flex items-center justify-between gap-3 rounded-2xl border border-danger bg-glass-2 px-4 py-3 text-sm text-danger"
+      {actionError && (
+        <div
+          role="alert"
+          className="mx-4 mt-3 flex items-center justify-between gap-3 rounded-lg border border-danger bg-danger-soft px-4 py-2.5 text-sm text-danger"
+        >
+          <span>{actionError}</span>
+          <button
+            type="button"
+            onClick={() => setActionError(null)}
+            className="cursor-pointer font-semibold"
           >
-            <span>{actionError}</span>
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      <div className="flex min-h-0 flex-1">
+        <aside
+          className={`sidebar-scope min-h-0 w-full flex-col border-r border-line bg-side text-fg md:flex md:w-80 md:shrink-0 ${
+            selectedRoom ? "hidden" : "flex"
+          }`}
+        >
+          <div className="min-h-0 flex-1">
+            <RoomList
+              onFindPeople={() => setSearchOpen(true)}
+              onNewGroup={() => setGroupOpen(true)}
+            />
+          </div>
+
+          <div className="flex items-center gap-1 border-t border-line py-2.5 pr-2 pl-4">
+            <Avatar username={user.username} src={user.avatar} size="sm" />
             <button
               type="button"
-              onClick={() => setActionError(null)}
-              className="cursor-pointer font-semibold"
+              onClick={() => setProfileOpen(true)}
+              className="ml-2 h-11 min-w-0 flex-1 cursor-pointer truncate rounded-lg px-2 text-left font-semibold text-fg transition-colors duration-150 hover:bg-hover"
             >
-              Dismiss
+              {user.username}
             </button>
+            <ThemeToggle />
+            <Button variant="ghost" onClick={logout} className="px-2.5">
+              Log out
+            </Button>
           </div>
-        )}
+        </aside>
 
-        <div className="flex min-h-0 flex-1 gap-4">
-          <aside
-            className={`glass min-h-0 w-full flex-col gap-4 rounded-[28px] p-4 md:flex md:w-80 md:shrink-0 ${
-              selectedRoom ? "hidden" : "flex"
-            }`}
-          >
-            <div className="min-h-0 flex-1">
-              <RoomList
-                onFindPeople={() => setSearchOpen(true)}
-                onNewGroup={() => setGroupOpen(true)}
-              />
-            </div>
-
-            <div className="flex items-center gap-3 border-t border-line pt-4">
-              <Avatar username={user.username} src={user.avatar} size="sm" />
-              <button
-                type="button"
-                onClick={() => setProfileOpen(true)}
-                className="min-w-0 flex-1 cursor-pointer truncate text-left font-semibold text-fg hover:underline"
-              >
-                {user.username}
-              </button>
-              <ThemeToggle />
-              <Button variant="glass" onClick={logout}>
-                Log out
-              </Button>
-            </div>
-          </aside>
-
-          <main
-            className={`glass min-h-0 flex-1 flex-col rounded-[28px] md:flex ${
-              selectedRoom ? "flex" : "hidden"
-            }`}
-          >
-            {selectedRoom ? (
-              <>
-                <ChatHeader
-                  room={selectedRoom}
-                  onBack={() => selectRoom(null)}
-                />
-                <MessagePane key={selectedRoom.id} room={selectedRoom} />
-              </>
-            ) : (
-              <div className="grid flex-1 place-items-center p-6 text-center">
-                <div className="flex flex-col items-center gap-4">
-                  <Logo size={56} />
-                  <h2 className="font-display text-2xl font-bold text-fg">
-                    Select a conversation
-                  </h2>
-                  <p className="max-w-xs text-fg-2">
-                    Pick a chat on the left, or find someone new to talk to.
-                  </p>
-                </div>
+        <main
+          className={`min-h-0 min-w-0 flex-1 flex-col bg-app md:flex ${
+            selectedRoom ? "flex" : "hidden"
+          }`}
+        >
+          {selectedRoom ? (
+            <>
+              <ChatHeader room={selectedRoom} onBack={() => selectRoom(null)} />
+              <MessagePane key={selectedRoom.id} room={selectedRoom} />
+            </>
+          ) : (
+            <div className="grid flex-1 place-items-center p-6 text-center">
+              <div className="flex flex-col items-center">
+                <Logo size={48} />
+                <h2 className="mt-5 text-xl font-semibold text-fg">
+                  Select a conversation
+                </h2>
+                <p className="mt-2 max-w-xs text-[15px] text-fg-2">
+                  Pick a chat on the left, or find someone new to talk to.
+                </p>
               </div>
-            )}
-          </main>
-        </div>
+            </div>
+          )}
+        </main>
       </div>
 
       <UserSearchModal

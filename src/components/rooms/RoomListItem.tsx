@@ -25,12 +25,8 @@ export function RoomListItem({ room, selected, onSelect }: RoomListItemProps) {
       type="button"
       onClick={() => onSelect(room.id)}
       aria-current={selected ? "true" : undefined}
-      className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition duration-150 active:scale-98 ${
-        selected
-          ? "border-line bg-glass-2"
-          : hasUnread
-            ? "border-transparent bg-glass hover:bg-glass-2"
-            : "border-transparent hover:bg-glass"
+      className={`flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors duration-150 ${
+        selected ? "bg-soft" : "hover:bg-hover"
       }`}
     >
       <Avatar
@@ -40,12 +36,12 @@ export function RoomListItem({ room, selected, onSelect }: RoomListItemProps) {
       />
       <span className="min-w-0 flex-1">
         <span
-          className={`block truncate text-fg ${hasUnread ? "font-bold" : "font-semibold"}`}
+          className={`block truncate text-[15px] text-fg ${hasUnread ? "font-semibold" : "font-medium"}`}
         >
           {room.name}
         </span>
         <span
-          className={`block truncate text-sm ${hasUnread ? "font-semibold text-fg" : "text-fg-3"}`}
+          className={`block truncate text-sm ${hasUnread ? "font-medium text-fg" : "text-fg-3"}`}
         >
           {preview}
         </span>
@@ -55,7 +51,7 @@ export function RoomListItem({ room, selected, onSelect }: RoomListItemProps) {
         <span
           key={room.unreadCount}
           aria-label={`${room.unreadCount} unread messages`}
-          className="grid min-w-6 shrink-0 animate-pop-in place-items-center rounded-full bg-action px-2 py-0.5 text-xs font-bold text-white"
+          className="grid h-5.5 min-w-5.5 shrink-0 animate-pop-in place-items-center rounded-full bg-highlight px-1.5 text-xs font-semibold text-highlight-fg"
         >
           {room.unreadCount > 99 ? "99+" : room.unreadCount}
         </span>

@@ -71,7 +71,7 @@ export function RegisterPage() {
 
   return (
     <AuthLayout hero={<RegisterHero />}>
-      <h2 className="font-display text-3xl font-bold text-fg">
+      <h2 className="text-[28px] leading-9 font-semibold text-fg">
         Create your account
       </h2>
       <p className="mt-2 text-[15px] text-fg-2">It takes less than a minute.</p>
@@ -79,7 +79,7 @@ export function RegisterPage() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="mt-7 flex flex-col gap-4"
+        className="mt-7 flex flex-col gap-4.5"
       >
         <TextField
           label="Username"
@@ -111,7 +111,7 @@ export function RegisterPage() {
         {formError && (
           <div
             role="alert"
-            className="rounded-2xl border border-danger bg-glass-2 px-4 py-3 text-sm text-danger"
+            className="rounded-lg border border-danger bg-danger-soft px-4 py-3 text-sm text-danger"
           >
             {formError}
           </div>
