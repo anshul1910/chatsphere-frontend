@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { messageService } from "../api/services";
-import type { ChatMessage, Message } from "../types/message";
+import type { ChatMessage, Message, MessagesResponse } from "../types/message";
 import { getErrorMessage } from "../utils/getErrorMessage";
 import { useAuth } from "./useAuth";
 import { useSocket } from "./useSocket";
@@ -21,22 +21,21 @@ export function useMessages(
   const [error, setError] = useState<string | null>(null);
 
   const fetchLatest = useCallback(
-    async (signal?: AbortSignal) => {
-      const res = await messageService.listMessages(
-        roomId,
-        { limit: PAGE_SIZE },
-        signal,
-      );
-      setMessages(res.messages);
-      setHasMore(res.hasMore);
-    },
+    (signal?: AbortSignal) =>
+      messageService.listMessages(roomId, { limit: PAGE_SIZE }, signal),
     [roomId],
   );
+
+  const applyLatest = useCallback((res: MessagesResponse) => {
+    setMessages(res.messages);
+    setHasMore(res.hasMore);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
 
     fetchLatest(controller.signal)
+      .then(applyLatest)
       .catch((err: unknown) => {
         if (controller.signal.aborted) return;
         setError(getErrorMessage(err));
@@ -46,18 +45,20 @@ export function useMessages(
       });
 
     return () => controller.abort();
-  }, [fetchLatest]);
+  }, [fetchLatest, applyLatest]);
 
   // After a dropped connection, catch up on what we missed
   useEffect(() => {
     const handleReconnect = () => {
-      fetchLatest().catch(() => undefined);
+      fetchLatest()
+        .then(applyLatest)
+        .catch(() => undefined);
     };
     socket.io.on("reconnect", handleReconnect);
     return () => {
       socket.io.off("reconnect", handleReconnect);
     };
-  }, [socket, fetchLatest]);
+  }, [socket, fetchLatest, applyLatest]);
 
   useEffect(() => {
     const handleNew = (message: Message) => {

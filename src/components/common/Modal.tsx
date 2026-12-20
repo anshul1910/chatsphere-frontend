@@ -40,8 +40,8 @@ export function Modal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-50 flex animate-fade-in justify-center bg-scrim p-6 ${
-        position === "top" ? "items-start pt-24" : "items-center"
+      className={`fixed inset-0 z-50 flex animate-fade-in justify-center bg-scrim sm:p-6 ${
+        position === "top" ? "items-end sm:items-start sm:pt-24" : "items-end sm:items-center"
       }`}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -52,7 +52,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         aria-label={title ? undefined : "Dialog"}
-        className="w-full max-w-lg animate-pop-in rounded-xl border border-line bg-surface p-6 shadow-(--shadow)"
+        className="max-h-[92dvh] w-full max-w-lg animate-pop-in overflow-y-auto rounded-t-panel border border-line bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-(--shadow) sm:rounded-panel sm:p-6"
       >
         {title && (
           <div className="mb-5 flex items-center justify-between gap-4">

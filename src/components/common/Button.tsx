@@ -11,7 +11,7 @@ const base =
   "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-action text-white hover:bg-action-hover",
+  primary: "bg-action text-on-action hover:bg-action-hover",
   secondary: "border border-line-strong bg-surface text-fg hover:bg-hover",
   ghost: "text-fg-2 hover:bg-hover",
   link: "text-accent hover:underline",

@@ -16,7 +16,7 @@ export function StatusScreen({
 }: StatusScreenProps) {
   return (
     <div className="grid min-h-dvh place-items-center bg-app p-6">
-      <div className="w-full max-w-md animate-pop-in rounded-xl border border-line bg-surface p-10 text-center">
+      <div className="w-full max-w-md animate-pop-in rounded-panel border border-line bg-surface p-10 text-center">
         <div className="flex justify-center">
           <Logo size={48} />
         </div>
@@ -26,7 +26,7 @@ export function StatusScreen({
           </p>
         )}
         <h1
-          className={`${code ? "mt-1" : "mt-5"} text-2xl font-semibold text-fg`}
+          className={`${code ? "mt-1" : "mt-5"} font-serif text-[32px] leading-tight text-fg`}
         >
           {title}
         </h1>

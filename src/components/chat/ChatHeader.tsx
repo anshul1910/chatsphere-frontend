@@ -3,14 +3,21 @@ import { usePresence } from "../../hooks/usePresence";
 import type { Room } from "../../types/room";
 import { getDmPartner } from "../../utils/room";
 import { Avatar } from "../common/Avatar";
-import { ChevronLeftIcon } from "../common/icons";
+import { ChevronLeftIcon, InfoIcon } from "../common/icons";
 
 interface ChatHeaderProps {
   room: Room;
   onBack: () => void;
+  infoOpen: boolean;
+  onToggleInfo: () => void;
 }
 
-export function ChatHeader({ room, onBack }: ChatHeaderProps) {
+export function ChatHeader({
+  room,
+  onBack,
+  infoOpen,
+  onToggleInfo,
+}: ChatHeaderProps) {
   const { user } = useAuth();
   const { isOnline } = usePresence();
 
@@ -41,7 +48,7 @@ export function ChatHeader({ room, onBack }: ChatHeaderProps) {
         src={room.avatar}
         online={partner ? partnerOnline : undefined}
       />
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <h2 className="truncate text-base font-semibold text-fg">
           {room.name}
         </h2>
@@ -51,6 +58,17 @@ export function ChatHeader({ room, onBack }: ChatHeaderProps) {
           {subtitle}
         </p>
       </div>
+      <button
+        type="button"
+        onClick={onToggleInfo}
+        aria-label="Conversation info"
+        aria-expanded={infoOpen}
+        className={`grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg transition-colors duration-150 hover:bg-hover ${
+          infoOpen ? "bg-soft text-accent" : "text-fg-2"
+        }`}
+      >
+        <InfoIcon />
+      </button>
     </header>
   );
 }

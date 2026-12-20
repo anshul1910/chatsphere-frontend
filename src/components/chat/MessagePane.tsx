@@ -36,6 +36,7 @@ export function MessagePane({ room }: { room: Room }) {
         hasMore={hasMore}
         error={error}
         isGroup={room.isGroup}
+        roomName={room.name}
         onLoadMore={() => void loadMore()}
         onRetry={(id) => void retry(id)}
       />

@@ -37,9 +37,28 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // First load. State is set in promise callbacks, and ignored after unmount.
   useEffect(() => {
-    void reload();
-  }, [reload]);
+    let cancelled = false;
+
+    roomService
+      .listRooms()
+      .then((res) => {
+        if (cancelled) return;
+        setRooms(res.rooms);
+        setError(null);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) setError(getErrorMessage(err));
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const showRoom = useCallback((room: Room) => {
     setRooms((prev) => [room, ...prev.filter((r) => r.id !== room.id)]);

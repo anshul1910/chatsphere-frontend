@@ -14,6 +14,8 @@ import { NewGroupModal } from "../../components/rooms/NewGroupModal";
 import { MessagePane } from "../../components/chat/MessagePane";
 import { ChatHeader } from "../../components/chat/ChatHeader";
 import { ConnectionBanner } from "../../components/common/ConnectionBanner";
+import { ConversationInfo } from "../../components/chat/ConversationInfo";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 
 export function HomePage() {
   const { user, logout } = useAuth();
@@ -22,6 +24,37 @@ export function HomePage() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [groupOpen, setGroupOpen] = useState(false);
+
+  // Info panel: open by default on wide screens, closed on narrower ones.
+  // The choice is remembered per conversation, so switching chats resets it.
+  const isWide = useMediaQuery("(min-width: 1280px)");
+  const [infoChoice, setInfoChoice] = useState<{
+    roomId: string;
+    open: boolean;
+  } | null>(null);
+  const infoOpen =
+    selectedRoom !== null && infoChoice?.roomId === selectedRoom.id
+      ? infoChoice.open
+      : isWide;
+
+  function toggleInfo() {
+    if (!selectedRoom) return;
+    setInfoChoice({ roomId: selectedRoom.id, open: !infoOpen });
+  }
+
+  function closeInfo() {
+    if (selectedRoom) setInfoChoice({ roomId: selectedRoom.id, open: false });
+  }
+
+  // Escape closes the info drawer on screens where it overlays the chat
+  useEffect(() => {
+    if (!infoOpen || isWide) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeInfo();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  });
 
   // Unread total in the browser tab title (the open room doesn't count)
   const totalUnread = rooms.reduce(
@@ -95,27 +128,51 @@ export function HomePage() {
         </aside>
 
         <main
-          className={`min-h-0 min-w-0 flex-1 flex-col bg-app md:flex ${
+          className={`min-h-0 min-w-0 flex-1 md:flex ${
             selectedRoom ? "flex" : "hidden"
           }`}
         >
-          {selectedRoom ? (
-            <>
-              <ChatHeader room={selectedRoom} onBack={() => selectRoom(null)} />
-              <MessagePane key={selectedRoom.id} room={selectedRoom} />
-            </>
-          ) : (
-            <div className="grid flex-1 place-items-center p-6 text-center">
-              <div className="flex flex-col items-center">
-                <Logo size={48} />
-                <h2 className="mt-5 text-xl font-semibold text-fg">
-                  Select a conversation
-                </h2>
-                <p className="mt-2 max-w-xs text-[15px] text-fg-2">
-                  Pick a chat on the left, or find someone new to talk to.
-                </p>
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-app">
+            {selectedRoom ? (
+              <>
+                <ChatHeader
+                  room={selectedRoom}
+                  onBack={() => selectRoom(null)}
+                  infoOpen={infoOpen}
+                  onToggleInfo={toggleInfo}
+                />
+                <MessagePane key={selectedRoom.id} room={selectedRoom} />
+              </>
+            ) : (
+              <div className="grid flex-1 place-items-center p-6 text-center">
+                <div className="flex flex-col items-center">
+                  <Logo size={48} />
+                  <h2 className="mt-5 font-serif text-[32px] leading-tight text-fg">
+                    Select a conversation
+                  </h2>
+                  <p className="mt-2 max-w-xs text-[15px] text-fg-2">
+                    Pick a chat on the left, or use the + button to find
+                    someone new to talk to.
+                  </p>
+                </div>
               </div>
-            </div>
+            )}
+          </div>
+
+          {selectedRoom && infoOpen && (
+            <>
+              <div
+                className="fixed inset-0 z-30 animate-fade-in bg-scrim xl:hidden"
+                onClick={closeInfo}
+                aria-hidden="true"
+              />
+              <aside
+                aria-label="Conversation info"
+                className="fixed inset-y-0 right-0 z-40 w-full max-w-sm animate-slide-in border-l border-line bg-surface shadow-(--shadow) xl:static xl:z-auto xl:w-80 xl:max-w-none xl:shrink-0 xl:animate-none xl:shadow-none"
+              >
+                <ConversationInfo room={selectedRoom} onClose={closeInfo} />
+              </aside>
+            </>
           )}
         </main>
       </div>

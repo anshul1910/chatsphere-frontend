@@ -24,15 +24,17 @@ Backend repo: https://github.com/anshul1910/chatsphere-backend
 - Direct messages and group chats
 - Messages arrive instantly over Socket.io
 - Typing indicators, online/offline presence and read receipts
-- Unread chats are bold with a badge showing the count
-- Search for people, create groups, edit your profile and upload an avatar
+- Unread chats are bold with a badge showing the count, plus the time of the last message
+- Messages are grouped by sender with day dividers, and a hover button copies a message
+- A conversation info panel shows who is in the chat and who is online
+- Search your chats, find people, create groups, edit your profile and upload an avatar
 - Light and dark theme, remembered between visits
-- Responsive: on phones the chat list and the conversation swap places
+- Responsive: on phones the chat list and the conversation swap places, the info panel becomes a slide-over and dialogs become bottom sheets
 - Reconnect banner when the connection drops, and a recovery screen if the app crashes
 
 ## Tech stack
 
-React 19, Vite, TypeScript (strict), Tailwind CSS v4, React Router, Axios, socket.io-client. State is plain `useState` and React Context, with no state library.
+React 19, Vite, TypeScript (strict), Tailwind CSS v4, React Router, Axios, socket.io-client. State is plain `useState` and React Context, with no state library. The login background is the Aurora component from [React Bits](https://reactbits.dev), loaded only on desktop.
 
 ## How it works
 
@@ -41,7 +43,7 @@ React 19, Vite, TypeScript (strict), Tailwind CSS v4, React Router, Axios, socke
 - **Sockets only listen.** Messages are sent with REST. The socket receives `message:new`, `messages:read`, `typing:*` and `presence:*` and updates the right piece of state.
 - **Reconnects are handled.** When the socket reconnects, the app refetches the chat list and open conversation, so nothing sent while offline is missing.
 - **Cursor pagination.** The newest messages load first, and "Load older" fetches the next page.
-- **Theme tokens.** Colours are CSS variables mapped to Tailwind classes, so light, dark and the navy sidebar share the same components.
+- **Theme tokens.** Colours are CSS variables mapped to Tailwind classes, so light, dark and the plum sidebar share the same components. Type is Instrument Sans with Instrument Serif for headlines.
 
 ## Getting started
 

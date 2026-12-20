@@ -1,8 +1,13 @@
-import { useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import type { ChatMessage } from "../../types/message";
 import { Button } from "../common/Button";
-import { MessageBubble, type ReadState } from "./MessageBubble";
+import { formatDayLabel, isSameDay } from "../../utils/formatTime";
+import {
+  MessageBubble,
+  type BubblePosition,
+  type ReadState,
+} from "./MessageBubble";
 
 interface MessageListProps {
   messages: ChatMessage[];
@@ -12,11 +17,38 @@ interface MessageListProps {
   hasMore: boolean;
   error: string | null;
   isGroup: boolean;
+  roomName: string;
   onLoadMore: () => void;
   onRetry: (id: string) => void;
 }
 
 const keyOf = (message: ChatMessage) => message.clientKey ?? message.id;
+
+const GROUP_GAP_MS = 5 * 60 * 1000;
+
+/** Two messages share a run when the same person sent them within 5 minutes on the same day */
+function sameRun(a: ChatMessage | undefined, b: ChatMessage | undefined) {
+  if (!a || !b) return false;
+  return (
+    a.sender.id === b.sender.id &&
+    isSameDay(a.createdAt, b.createdAt) &&
+    Math.abs(new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()) <
+      GROUP_GAP_MS
+  );
+}
+
+function positionOf(
+  previous: ChatMessage | undefined,
+  current: ChatMessage,
+  next: ChatMessage | undefined,
+): BubblePosition {
+  const joinsPrevious = sameRun(previous, current);
+  const joinsNext = sameRun(current, next);
+  if (joinsPrevious && joinsNext) return "middle";
+  if (joinsPrevious) return "last";
+  if (joinsNext) return "first";
+  return "single";
+}
 
 function readStateOf(
   message: ChatMessage,
@@ -38,6 +70,7 @@ export function MessageList({
   hasMore,
   error,
   isGroup,
+  roomName,
   onLoadMore,
   onRetry,
 }: MessageListProps) {
@@ -79,18 +112,18 @@ export function MessageList({
     prevFirstKey.current = first;
     prevLastKey.current = last;
     prevScrollHeight.current = el.scrollHeight;
-  }, [messages]);
+  }, [messages, user?.id]);
 
   return (
     <div
       ref={containerRef}
-      className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4 md:px-6 md:py-5"
+      className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:px-6 md:py-5"
     >
       {isLoading && (
         <div className="flex flex-col gap-3" aria-busy="true">
-          <div className="h-11 w-2/5 animate-pulse rounded-xl bg-hover" />
-          <div className="ml-auto h-11 w-1/3 animate-pulse rounded-xl bg-hover" />
-          <div className="h-11 w-1/2 animate-pulse rounded-xl bg-hover" />
+          <div className="h-11 w-2/5 animate-pulse rounded-bubble bg-hover" />
+          <div className="ml-auto h-11 w-1/3 animate-pulse rounded-bubble bg-hover" />
+          <div className="h-11 w-1/2 animate-pulse rounded-bubble bg-hover" />
         </div>
       )}
 
@@ -101,9 +134,14 @@ export function MessageList({
       )}
 
       {!isLoading && !error && messages.length === 0 && (
-        <p className="m-auto text-center text-fg-3">
-          No messages yet. Say hello!
-        </p>
+        <div className="m-auto max-w-xs text-center">
+          <h3 className="font-serif text-[28px] leading-tight text-fg">
+            Say hello to {roomName}
+          </h3>
+          <p className="mt-2 text-[15px] text-fg-2">
+            Messages you send here arrive instantly.
+          </p>
+        </div>
       )}
 
       {hasMore && (
@@ -121,22 +159,36 @@ export function MessageList({
       {messages.map((message, index) => {
         const isOwn = message.sender.id === user?.id;
         const previous = messages[index - 1];
-        const showSender =
-          isGroup && !isOwn && previous?.sender.id !== message.sender.id;
+        const next = messages[index + 1];
+        const position = positionOf(previous, message, next);
+        const endsRun = position === "single" || position === "last";
+        const startsRun = position === "single" || position === "first";
+        const newDay =
+          !previous || !isSameDay(previous.createdAt, message.createdAt);
 
         return (
-          <MessageBubble
-            key={keyOf(message)}
-            message={message}
-            isOwn={isOwn}
-            showSender={showSender}
-            readState={
-              isOwn && !message.status
-                ? readStateOf(message, otherMemberIds)
-                : undefined
-            }
-            onRetry={onRetry}
-          />
+          <Fragment key={keyOf(message)}>
+            {newDay && (
+              <div className="my-3 flex justify-center first:mt-0">
+                <span className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-fg-3">
+                  {formatDayLabel(message.createdAt)}
+                </span>
+              </div>
+            )}
+            <MessageBubble
+              message={message}
+              isOwn={isOwn}
+              position={position}
+              showSender={isGroup && !isOwn && startsRun}
+              showMeta={endsRun}
+              readState={
+                isOwn && !message.status
+                  ? readStateOf(message, otherMemberIds)
+                  : undefined
+              }
+              onRetry={onRetry}
+            />
+          </Fragment>
         );
       })}
     </div>
